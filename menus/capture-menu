@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$DIR/omarchy-lib.sh"
+
+mode="${1:-}"
+
+dir="$HOME/Pictures/Screenshots"
+mkdir -p "$dir"
+name="Screenshot $(date '+%Y-%m-%d at %H.%M.%S').png"
+
+if [ -z "$mode" ]; then
+  choice="$(choose "Скриншот" "Область" "Окно" "Весь экран" "Запись экрана" "Пипетка")"
+  [ -z "$choice" ] && exit 0
+  case "$choice" in
+    "Область") mode="area" ;;
+    "Окно") mode="window" ;;
+    "Весь экран") mode="full" ;;
+    "Запись экрана") mode="record" ;;
+    "Пипетка") mode="color" ;;
+  esac
+fi
+
+case "$mode" in
+  area) screencapture -i "$dir/$name" ;;
+  window) screencapture -i -w "$dir/$name" ;;
+  full) screencapture "$dir/$name" ;;
+  record) open -a Screenshot ;;
+  color) open -a "Digital Color Meter" ;;
+  *) exit 0 ;;
+esac

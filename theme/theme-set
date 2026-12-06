@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+THEME="${1:-matte-black}"
+
+if [ -z "${OMARCHY_MACOS_ROOT:-}" ] && [ -f "$HOME/.config/omarchy-macos/root" ]; then
+  OMARCHY_MACOS_ROOT="$(cat "$HOME/.config/omarchy-macos/root")"
+fi
+ROOT="${OMARCHY_MACOS_ROOT:-$HOME/omarchy-macos}"
+SRC="$ROOT/theme/$THEME"
+
+[ -d "$SRC" ] || { echo "theme-set: no theme '$THEME' in $ROOT/theme" >&2; exit 1; }
+
+COLORS="$SRC/colors.toml"
+
+get() {
+  awk -F'"' -v k="$1" '$1 ~ "^[[:space:]]*" k "[[:space:]]*=" { print $2; exit }' "$COLORS"
+}
+
+hex() {
+  printf '%s' "${1#\#}"
+}
+
+# --- Ghostty ---
+mkdir -p "$HOME/.config/omarchy/current/theme"
+{
+  echo "background = $(get background)"
+  echo "foreground = $(get foreground)"
+  echo "cursor-color = $(get cursor)"
+  echo "selection-background = $(get selection_background)"
+  echo "selection-foreground = $(get selection_foreground)"
+  for i in {0..15}; do
+    echo "palette = $i=$(get "color$i")"
+  done
+} > "$HOME/.config/omarchy/current/theme/ghostty.conf"
+echo "$THEME" > "$HOME/.config/omarchy/current/theme.name"
+
+# Ghostty перечитывает конфиг по SIGUSR2
+if pgrep -x ghostty >/dev/null 2>&1; then
+  killall -SIGUSR2 ghostty >/dev/null 2>&1 || true
+fi
+
+# --- btop ---
+mkdir -p "$HOME/.config/btop/themes"
+if [ -f "$SRC/btop.theme" ]; then
+  cp "$SRC/btop.theme" "$HOME/.config/btop/themes/$THEME.theme"
+  if [ -f "$HOME/.config/btop/btop.conf" ] && grep -q '^color_theme' "$HOME/.config/btop/btop.conf"; then
+    tmp="$(mktemp)"
+    sed "s|^color_theme = .*|color_theme = \"$THEME\"|" "$HOME/.config/btop/btop.conf" > "$tmp"
+    mv "$tmp" "$HOME/.config/btop/btop.conf"
+  else
+    echo "color_theme = \"$THEME\"" >> "$HOME/.config/btop/btop.conf"
+  fi
+fi
+
+# --- Neovim (LazyVim) ---
+if [ -f "$SRC/neovim.lua" ]; then
+  mkdir -p "$HOME/.config/nvim/lua/plugins"
+  cp "$SRC/neovim.lua" "$HOME/.config/nvim/lua/plugins/theme.lua"
+fi
+
+# --- JankyBorders ---
+mkdir -p "$HOME/.config/borders"
+cat > "$HOME/.config/borders/bordersrc" <<EOF
+#!/usr/bin/env bash
+options=(
+  style=round
+  width=6.0
+  hidpi=on
+  active_color=0xff$(hex "$(get accent)")
+  inactive_color=0xff$(hex "$(get color8)")
+)
+borders "\${options[@]}"
+EOF
+chmod +x "$HOME/.config/borders/bordersrc"
+brew services restart borders >/dev/null 2>&1 || true
+
+# --- Sketchybar ---
+mkdir -p "$HOME/.config/sketchybar"
+cat > "$HOME/.config/sketchybar/colors.sh" <<EOF
+BAR_BG=0xff$(hex "$(get background)")
+FG=0xff$(hex "$(get foreground)")
+DIM=0xff$(hex "$(get color8)")
+ACCENT=0xff$(hex "$(get accent)")
+EOF
+if command -v sketchybar >/dev/null 2>&1; then
+  sketchybar --reload >/dev/null 2>&1 || brew services restart sketchybar >/dev/null 2>&1 || true
+fi
+
+# --- Wallpaper ---
+WALL_DIRS=()
+[ -d "$SRC/backgrounds" ] && WALL_DIRS+=("$SRC/backgrounds")
+[ -d "$ROOT/backgrounds" ] && WALL_DIRS+=("$ROOT/backgrounds")
+[ -d "$HOME/.config/omarchy/backgrounds/$THEME" ] && WALL_DIRS+=("$HOME/.config/omarchy/backgrounds/$THEME")
+
+WALL=""
+if [ "${#WALL_DIRS[@]}" -gt 0 ]; then
+  WALL="$(find "${WALL_DIRS[@]}" -maxdepth 1 -type f \
+    \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.heic' \) \
+    2>/dev/null | head -n1 || true)"
+fi
+if [ -n "$WALL" ]; then
+  osascript -e "tell application \"System Events\" to set picture of every desktop to \"$WALL\"" >/dev/null 2>&1 || true
+fi
+
+# --- Dark mode ---
+case "$THEME" in
+  *light*|*latte*|white)
+    DARK="false"
+    ;;
+  *)
+    DARK="true"
+    ;;
+esac
+osascript -e "tell application \"System Events\" to tell appearance preferences to set dark mode to $DARK" >/dev/null 2>&1 || true
+
+echo "theme-set: $THEME"

@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$DIR/omarchy-lib.sh"
+
+choice="$(choose "Переключатели" \
+  "Тёмная/светлая тема" \
+  "Скрыть/показать бар" \
+  "Не давать Mac уснуть" \
+  "Звук вкл/выкл")"
+
+[ -z "$choice" ] && exit 0
+
+case "$choice" in
+  "Тёмная/светлая тема")
+    osascript -e 'tell application "System Events" to tell appearance preferences to set dark mode to not dark mode' >/dev/null 2>&1 || true
+    ;;
+  "Скрыть/показать бар")
+    exec "$DIR/toggle-bar"
+    ;;
+  "Не давать Mac уснуть")
+    exec "$DIR/toggle-idle"
+    ;;
+  "Звук вкл/выкл")
+    muted="$(osascript -e 'output muted of (get volume settings)' 2>/dev/null || echo false)"
+    if [ "$muted" = "true" ]; then
+      osascript -e 'set volume output muted false' >/dev/null 2>&1 || true
+    else
+      osascript -e 'set volume output muted true' >/dev/null 2>&1 || true
+    fi
+    ;;
+esac

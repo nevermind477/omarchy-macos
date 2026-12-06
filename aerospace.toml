@@ -1,0 +1,174 @@
+# ~/.aerospace.toml
+# Omarchy-style AeroSpace config for macOS
+#
+# Модификатор: Caps Lock -> Option (см. README, шаг 1).
+# В комментариях ниже SUPER = Caps Lock, ALT = физический Option.
+#
+# Полная таблица хоткеев: KEYBINDINGS.md (открывается по Alt+K).
+
+config-version = 2
+start-at-login = true
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+automatically-unhide-macos-hidden-apps = true
+persistent-workspaces = ['1','2','3','4','5','6','7','8','9','10','S']
+
+exec-on-workspace-change = ['/bin/bash', '-c',
+  'sketchybar --trigger aerospace_workspace_change FOCUSED=$AEROSPACE_FOCUSED_WORKSPACE'
+]
+
+[gaps]
+inner.horizontal = 5
+inner.vertical = 5
+outer.left = 10
+outer.bottom = 10
+outer.top = 10
+outer.right = 10
+
+[mode.main.binding]
+# ── Запуск приложений ─────────────────────────────────────────────
+alt-enter = 'exec-and-forget open -na Ghostty'
+alt-ctrl-enter = 'exec-and-forget open -na Ghostty --args -e /bin/zsh -lc "tmux new -A -s main"'
+alt-shift-enter = 'exec-and-forget open -a Safari'
+alt-shift-f = 'exec-and-forget open -a Finder'
+alt-shift-y = 'exec-and-forget open -na Ghostty --args -e /bin/zsh -lc "yazi"'
+alt-shift-n = 'exec-and-forget open -na Ghostty --args -e /bin/zsh -lc "nvim"'
+alt-shift-m = 'exec-and-forget open -a Music'
+alt-shift-c = 'exec-and-forget open -a Calendar'
+alt-shift-e = 'exec-and-forget open -a Mail'
+alt-shift-p = 'exec-and-forget open -a Photos'
+
+# ── Окна ──────────────────────────────────────────────────────────
+alt-w = 'close'
+ctrl-alt-backspace = 'close-all-windows-but-current'
+alt-j = 'split opposite'
+alt-t = 'layout floating tiling'
+alt-f = 'fullscreen'
+alt-ctrl-f = 'fullscreen'
+alt-o = 'layout floating'
+alt-l = 'layout tiles horizontal vertical'
+
+# ── Фокус ─────────────────────────────────────────────────────────
+alt-left = 'focus left'
+alt-down = 'focus down'
+alt-up = 'focus up'
+alt-right = 'focus right'
+
+# ── Поменять окна местами ─────────────────────────────────────────
+alt-shift-left = 'swap left'
+alt-shift-down = 'swap down'
+alt-shift-up = 'swap up'
+alt-shift-right = 'swap right'
+
+# Если Option+←/→ нужны для перехода по словам в тексте,
+# закомментируй бинды на стрелках выше и используй vim-клавиши:
+# alt-h = 'focus left'
+# alt-j = 'focus down'
+# alt-k = 'focus up'
+# alt-l = 'focus right'
+# alt-shift-h = 'swap left'
+# alt-shift-j = 'swap down'
+# alt-shift-k = 'swap up'
+# alt-shift-l = 'swap right'
+
+# ── Воркспейсы 1–10 ───────────────────────────────────────────────
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+alt-0 = 'workspace 10'
+
+alt-shift-1 = 'move-node-to-workspace 1; workspace 1'
+alt-shift-2 = 'move-node-to-workspace 2; workspace 2'
+alt-shift-3 = 'move-node-to-workspace 3; workspace 3'
+alt-shift-4 = 'move-node-to-workspace 4; workspace 4'
+alt-shift-5 = 'move-node-to-workspace 5; workspace 5'
+alt-shift-6 = 'move-node-to-workspace 6; workspace 6'
+alt-shift-7 = 'move-node-to-workspace 7; workspace 7'
+alt-shift-8 = 'move-node-to-workspace 8; workspace 8'
+alt-shift-9 = 'move-node-to-workspace 9; workspace 9'
+alt-shift-0 = 'move-node-to-workspace 10; workspace 10'
+
+# Молчаливый перенос (без перехода на воркспейс).
+# В Omarchy это SUPER+SHIFT+ALT+1..0; на macOS слой SUPER+ALT
+# физически недоступен, поэтому используем SUPER+CTRL+SHIFT.
+alt-ctrl-shift-1 = 'move-node-to-workspace 1'
+alt-ctrl-shift-2 = 'move-node-to-workspace 2'
+alt-ctrl-shift-3 = 'move-node-to-workspace 3'
+alt-ctrl-shift-4 = 'move-node-to-workspace 4'
+alt-ctrl-shift-5 = 'move-node-to-workspace 5'
+alt-ctrl-shift-6 = 'move-node-to-workspace 6'
+alt-ctrl-shift-7 = 'move-node-to-workspace 7'
+alt-ctrl-shift-8 = 'move-node-to-workspace 8'
+alt-ctrl-shift-9 = 'move-node-to-workspace 9'
+alt-ctrl-shift-0 = 'move-node-to-workspace 10'
+
+# ── Скретчпад (воркспейс S) ───────────────────────────────────────
+alt-s = 'workspace S'
+alt-shift-s = 'move-node-to-workspace S'
+
+# ── Навигация по воркспейсам и мониторам ──────────────────────────
+alt-tab = 'workspace --wrap-around next'
+alt-shift-tab = 'workspace --wrap-around prev'
+alt-ctrl-tab = 'workspace-back-and-forth'
+
+alt-ctrl-shift-left = 'move-workspace-to-monitor --wrap-around left'
+alt-ctrl-shift-down = 'move-workspace-to-monitor --wrap-around down'
+alt-ctrl-shift-up = 'move-workspace-to-monitor --wrap-around up'
+alt-ctrl-shift-right = 'move-workspace-to-monitor --wrap-around right'
+
+# В Omarchy это CTRL+ALT+Tab; на macOS конфликтует с SUPER+CTRL+Tab,
+# поэтому мониторы переключаются через CTRL+CMD+Tab.
+ctrl-cmd-tab = 'focus-monitor --wrap-around next'
+ctrl-cmd-shift-tab = 'focus-monitor --wrap-around prev'
+
+# ── Ресайз ────────────────────────────────────────────────────────
+alt-minus = 'resize width -50'
+alt-equal = 'resize width +50'
+alt-shift-minus = 'resize height -50'
+alt-shift-equal = 'resize height +50'
+
+# ── Меню Omarchy ──────────────────────────────────────────────────
+alt-shift-backtick = 'exec-and-forget ~/.local/bin/omarchy-menu'
+alt-esc = 'exec-and-forget ~/.local/bin/system-menu'
+alt-k = 'exec-and-forget ~/.local/bin/keybindings-menu'
+alt-shift-space = 'exec-and-forget ~/.local/bin/toggle-bar'
+alt-ctrl-space = 'exec-and-forget ~/.local/bin/background-menu'
+alt-shift-ctrl-space = 'exec-and-forget ~/.local/bin/theme-menu'
+alt-ctrl-c = 'exec-and-forget ~/.local/bin/capture-menu'
+alt-ctrl-o = 'exec-and-forget ~/.local/bin/toggle-menu'
+alt-ctrl-h = 'exec-and-forget ~/.local/bin/hardware-menu'
+alt-ctrl-a = 'exec-and-forget ~/.local/bin/hardware-menu audio'
+alt-ctrl-b = 'exec-and-forget ~/.local/bin/hardware-menu bluetooth'
+alt-ctrl-w = 'exec-and-forget ~/.local/bin/hardware-menu wifi'
+alt-ctrl-t = 'exec-and-forget ~/.local/bin/btop'
+alt-ctrl-l = 'exec-and-forget ~/.local/bin/lock'
+alt-ctrl-i = 'exec-and-forget ~/.local/bin/toggle-idle'
+alt-ctrl-r = 'exec-and-forget ~/.local/bin/reminder-menu'
+alt-ctrl-shift-r = 'exec-and-forget open -a Reminders'
+alt-ctrl-shift-t = 'exec-and-forget ~/.local/bin/show-time'
+alt-ctrl-shift-b = 'exec-and-forget ~/.local/bin/show-battery'
+alt-ctrl-shift-w = 'exec-and-forget ~/.local/bin/show-weather'
+alt-ctrl-x = 'exec-and-forget ~/.local/bin/toggle-dictation'
+
+# ── Сервис ────────────────────────────────────────────────────────
+alt-shift-r = 'reload-config'
+
+# ── Плавающие окна для приложений, которые плохо тайлятся ─────────
+[[on-window-detected]]
+if.app-id = 'com.apple.systempreferences'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.calculator'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.ActivityMonitor'
+run = 'layout floating'

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$DIR/omarchy-lib.sh"
+
+choice="$(choose "Система" \
+  "Заблокировать" \
+  "Спящий режим" \
+  "Перезагрузить" \
+  "Выключить" \
+  "Выйти из системы")"
+
+[ -z "$choice" ] && exit 0
+
+case "$choice" in
+  "Заблокировать")
+    exec "$DIR/lock"
+    ;;
+  "Спящий режим")
+    pmset sleepnow
+    ;;
+  "Перезагрузить")
+    [ "$(confirm "Перезагрузить Mac?")" = "yes" ] && osascript -e 'tell application "System Events" to restart'
+    ;;
+  "Выключить")
+    [ "$(confirm "Выключить Mac?")" = "yes" ] && osascript -e 'tell application "System Events" to shut down'
+    ;;
+  "Выйти из системы")
+    [ "$(confirm "Выйти из системы?")" = "yes" ] && osascript -e 'tell application "System Events" to log out'
+    ;;
+esac

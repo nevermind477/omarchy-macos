@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$DIR/omarchy-lib.sh"
+
+root="$(omarchy_root)"
+
+files=()
+while IFS= read -r f; do
+  files+=("$f")
+done < <(find "$root/backgrounds" "$root"/theme/*/backgrounds -maxdepth 1 -type f \
+  \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.heic' -o -iname '*.webp' \) \
+  -print 2>/dev/null | sort)
+
+labels=()
+for f in "${files[@]}"; do
+  labels+=("$(basename "$f")")
+done
+
+choice="$(choose "Обои" "Случайные обои" "Выбрать файл…" "${labels[@]}")"
+[ -z "$choice" ] && exit 0
+
+case "$choice" in
+  "Случайные обои")
+    if [ "${#files[@]}" -eq 0 ]; then
+      notify "Обои" "В папке backgrounds нет изображений"
+      exit 0
+    fi
+    idx=$((RANDOM % ${#files[@]}))
+    set_wallpaper "${files[$idx]}"
+    ;;
+  "Выбрать файл…")
+    file="$(osascript -e 'POSIX path of (choose file with prompt "Выбери изображение" of type {"public.image"})' 2>/dev/null || true)"
+    [ -n "$file" ] && set_wallpaper "$file"
+    ;;
+  *)
+    for i in "${!labels[@]}"; do
+      if [ "${labels[$i]}" = "$choice" ]; then
+        set_wallpaper "${files[$i]}"
+        break
+      fi
+    done
+    ;;
+esac

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$DIR/omarchy-lib.sh"
+
+if command -v btop >/dev/null 2>&1; then
+  open -na Ghostty --args -e /bin/zsh -lc "btop"
+else
+  notify "btop" "btop не установлен"
+fi

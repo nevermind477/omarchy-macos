@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$DIR/omarchy-lib.sh"
+
+root="$(omarchy_root)"
+file="$root/KEYBINDINGS.md"
+[ -f "$file" ] || file="$HOME/.config/omarchy/KEYBINDINGS.md"
+
+if [ ! -f "$file" ]; then
+  notify "Клавиши" "KEYBINDINGS.md не найден"
+  exit 1
+fi
+
+if command -v glow >/dev/null 2>&1; then
+  open -na Ghostty --args -e /bin/zsh -lc "glow '$file'"
+else
+  open -a TextEdit "$file"
+fi

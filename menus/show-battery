@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$DIR/omarchy-lib.sh"
+
+pct="$(pmset -g batt | grep -Eo '[0-9]+%' | head -n1)"
+state="$(pmset -g batt | grep -Eo 'charging|discharging|charged|AC Power' | head -n1)"
+notify "Батарея" "${pct:-?} · ${state:-?}"

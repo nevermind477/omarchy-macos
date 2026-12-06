@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$DIR/omarchy-lib.sh"
+
+choice="$(choose "Напоминания" "Добавить напоминание" "Показать напоминания" "Открыть Reminders")"
+[ -z "$choice" ] && exit 0
+
+case "$choice" in
+  "Добавить напоминание")
+    text="$(osascript -e 'text returned of (display dialog "Текст напоминания" default answer "" with title "Omarchy")' 2>/dev/null || true)"
+    [ -z "$text" ] && exit 0
+    osascript - "$text" <<'APPLESCRIPT' >/dev/null 2>&1 || true
+on run argv
+  set theText to item 1 of argv
+  tell application "Reminders"
+    make new reminder with properties {name:theText}
+  end tell
+end run
+APPLESCRIPT
+    ;;
+  "Показать напоминания")
+    osascript -e 'tell application "Reminders" to get name of every reminder whose completed is false' 2>/dev/null | tr ',' '\n' | sed 's/^ *//' | head -30 | while IFS= read -r line; do
+      [ -n "$line" ] && notify "Напоминание" "$line"
+    done
+    ;;
+  "Открыть Reminders")
+    open -a Reminders
+    ;;
+esac

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$DIR/omarchy-lib.sh"
+
+if [ -x "/System/Library/CoreServices/Menu Extras/User.menu/Contents/Resources/CGSession" ]; then
+  "/System/Library/CoreServices/Menu Extras/User.menu/Contents/Resources/CGSession" -suspend
+else
+  pmset displaysleepnow
+fi

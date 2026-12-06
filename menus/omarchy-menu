@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$DIR/omarchy-lib.sh"
+
+choice="$(choose "Omarchy" \
+  "Приложения" \
+  "Тема" \
+  "Обои" \
+  "Система" \
+  "Скриншот" \
+  "Запись экрана" \
+  "Аудио" \
+  "Bluetooth" \
+  "Wi-Fi" \
+  "Железо" \
+  "Клавиши" \
+  "Напоминания")"
+
+[ -z "$choice" ] && exit 0
+
+case "$choice" in
+  "Приложения") open -a Raycast ;;
+  "Тема") exec "$DIR/theme-menu" ;;
+  "Обои") exec "$DIR/background-menu" ;;
+  "Система") exec "$DIR/system-menu" ;;
+  "Скриншот") exec "$DIR/capture-menu" ;;
+  "Запись экрана") exec "$DIR/capture-menu" record ;;
+  "Аудио") exec "$DIR/hardware-menu" audio ;;
+  "Bluetooth") exec "$DIR/hardware-menu" bluetooth ;;
+  "Wi-Fi") exec "$DIR/hardware-menu" wifi ;;
+  "Железо") exec "$DIR/hardware-menu" ;;
+  "Клавиши") exec "$DIR/keybindings-menu" ;;
+  "Напоминания") exec "$DIR/reminder-menu" ;;
+esac

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$DIR/omarchy-lib.sh"
+
+STATE="${TMPDIR:-/tmp}/omarchy-caffeinate.pid"
+
+if [ -f "$STATE" ] && kill -0 "$(cat "$STATE")" 2>/dev/null; then
+  kill "$(cat "$STATE")" 2>/dev/null || true
+  rm -f "$STATE"
+  notify "Режим бодрствования" "Выключен"
+else
+  caffeinate -dims >/dev/null 2>&1 &
+  echo $! > "$STATE"
+  notify "Режим бодрствования" "Включён"
+fi

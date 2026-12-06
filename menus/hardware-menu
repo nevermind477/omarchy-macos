@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$DIR/omarchy-lib.sh"
+
+mode="${1:-}"
+
+audio_menu() {
+  local outputs choice
+  outputs="$(SwitchAudioSource -a -t output 2>/dev/null || true)"
+  if [ -z "$outputs" ]; then
+    open_settings "com.apple.Sound-Settings.extension"
+    return
+  fi
+  local list=()
+  while IFS= read -r line; do
+    [ -n "$line" ] && list+=("$line")
+  done <<< "$outputs"
+  choice="$(choose "Аудиовыход" "${list[@]}")"
+  [ -z "$choice" ] && return
+  SwitchAudioSource -t output -s "$choice" >/dev/null 2>&1 || true
+}
+
+bluetooth_menu() {
+  local state choice
+  if command -v blueutil >/dev/null 2>&1; then
+    state="$(blueutil -p 2>/dev/null || echo 0)"
+  else
+    state="?"
+  fi
+
+  if [ "$state" = "1" ]; then
+    choice="$(choose "Bluetooth включён" "Выключить Bluetooth" "Открыть настройки")"
+  else
+    choice="$(choose "Bluetooth выключен" "Включить Bluetooth" "Открыть настройки")"
+  fi
+  [ -z "$choice" ] && return
+
+  case "$choice" in
+    "Включить Bluetooth") blueutil -p 1 >/dev/null 2>&1 || true ;;
+    "Выключить Bluetooth") blueutil -p 0 >/dev/null 2>&1 || true ;;
+    "Открыть настройки") open_settings "com.apple.BluetoothSettings" ;;
+  esac
+}
+
+wifi_menu() {
+  local iface power choice
+  iface="$(networksetup -listallhardwareports 2>/dev/null | awk '/Wi-Fi|AirPort/{getline; print $2; exit}')"
+  power="$(networksetup -getairportpower "$iface" 2>/dev/null || true)"
+
+  if printf '%s' "$power" | grep -q "On"; then
+    choice="$(choose "Wi-Fi включён" "Выключить Wi-Fi" "Открыть настройки")"
+  else
+    choice="$(choose "Wi-Fi выключен" "Включить Wi-Fi" "Открыть настройки")"
+  fi
+  [ -z "$choice" ] && return
+
+  case "$choice" in
+    "Включить Wi-Fi") [ -n "$iface" ] && networksetup -setairportpower "$iface" on ;;
+    "Выключить Wi-Fi") [ -n "$iface" ] && networksetup -setairportpower "$iface" off ;;
+    "Открыть настройки") open_settings "com.apple.wifi-settings-extension" ;;
+  esac
+}
+
+battery_status() {
+  local pct state
+  pct="$(pmset -g batt | grep -Eo '[0-9]+%' | head -n1)"
+  state="$(pmset -g batt | grep -Eo 'charging|discharging|charged|AC Power' | head -n1)"
+  notify "Батарея" "${pct:-?} · ${state:-?}"
+}
+
+main_menu() {
+  local choice
+  choice="$(choose "Железо" \
+    "Батарея" \
+    "Аудиовыход" \
+    "Bluetooth" \
+    "Wi-Fi" \
+    "Настройки звука" \
+    "Настройки дисплеев" \
+    "Настройки батареи" \
+    "Хранилище")"
+  [ -z "$choice" ] && return
+
+  case "$choice" in
+    "Батарея") battery_status ;;
+    "Аудиовыход") audio_menu ;;
+    "Bluetooth") bluetooth_menu ;;
+    "Wi-Fi") wifi_menu ;;
+    "Настройки звука") open_settings "com.apple.Sound-Settings.extension" ;;
+    "Настройки дисплеев") open_settings "com.apple.Displays-Settings.extension" ;;
+    "Настройки батареи") open_settings "com.apple.Battery-Settings.extension" ;;
+    "Хранилище") open_settings "com.apple.settings.Storage" ;;
+  esac
+}
+
+case "$mode" in
+  audio) audio_menu ;;
+  bluetooth) bluetooth_menu ;;
+  wifi) wifi_menu ;;
+  *) main_menu ;;
+esac

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$DIR/omarchy-lib.sh"
+
+weather="$(curl -fsS --max-time 6 'https://wttr.in/?format=%l:+%c+%t+%w' 2>/dev/null | head -c 160 || true)"
+notify "Погода" "${weather:-нет сети}"

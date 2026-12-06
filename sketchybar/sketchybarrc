@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+PLUGIN_DIR="$HOME/.config/sketchybar/plugins"
+source "$HOME/.config/sketchybar/colors.sh"
+
+sketchybar --bar \
+  height=30 \
+  y_offset=0 \
+  color="$BAR_BG" \
+  blur_radius=0 \
+  padding_left=10 \
+  padding_right=10 \
+  font_smoothing=on
+
+sketchybar --default \
+  padding_left=4 \
+  padding_right=4 \
+  label.font="JetBrainsMono Nerd Font:Bold:12.0" \
+  icon.font="JetBrainsMono Nerd Font:Bold:13.0" \
+  label.color="$FG" \
+  icon.color="$FG" \
+  background.height=22 \
+  background.corner_radius=4 \
+  background.color=0x00000000
+
+sketchybar --add event aerospace_workspace_change
+
+for sid in 1 2 3 4 5 6 7 8 9 10 S; do
+  label="$sid"
+  [ "$sid" = "10" ] && label="0"
+
+  sketchybar --add item space.$sid left \
+    --set space.$sid \
+      icon="$label" \
+      icon.padding_left=8 \
+      icon.padding_right=8 \
+      label.drawing=off \
+      background.drawing=on \
+      background.color=0x00000000 \
+      click_script="PATH=/opt/homebrew/bin:/usr/local/bin:\$PATH aerospace workspace $sid" \
+      script="$PLUGIN_DIR/aerospace.sh $sid" \
+    --subscribe space.$sid aerospace_workspace_change
+done
+
+sketchybar --add item separator left \
+  --set separator \
+    icon="|" \
+    icon.font="JetBrainsMono Nerd Font:Regular:10.0" \
+    icon.color="$DIM" \
+    icon.padding_left=6 \
+    icon.padding_right=6 \
+    label.drawing=off \
+    background.drawing=off
+
+sketchybar --add item front_app left \
+  --set front_app \
+    icon="" \
+    label.font="JetBrainsMono Nerd Font:Bold:12.0" \
+    label.color="$FG" \
+    script="$PLUGIN_DIR/front_app.sh" \
+  --subscribe front_app front_app_switched
+
+sketchybar --add item clock right \
+  --set clock \
+    icon="" \
+    label.font="JetBrainsMono Nerd Font:Bold:12.0" \
+    label.color="$FG" \
+    update_freq=10 \
+    script="$PLUGIN_DIR/clock.sh"
+
+sketchybar --add item battery right \
+  --set battery \
+    icon="" \
+    label.font="JetBrainsMono Nerd Font:Bold:12.0" \
+    label.color="$FG" \
+    update_freq=60 \
+    script="$PLUGIN_DIR/battery.sh"
+
+sketchybar --add item volume right \
+  --set volume \
+    icon="" \
+    label.font="JetBrainsMono Nerd Font:Bold:12.0" \
+    label.color="$FG" \
+    update_freq=10 \
+    script="$PLUGIN_DIR/volume.sh"
+
+# начальная отрисовка
+for sid in 1 2 3 4 5 6 7 8 9 10 S; do
+  "$PLUGIN_DIR/aerospace.sh" "$sid"
+done
+sketchybar --update

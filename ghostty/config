@@ -1,0 +1,16 @@
+# ~/.config/ghostty/config
+config-file = ?"~/.config/omarchy/current/theme/ghostty.conf"
+
+font-family = "JetBrainsMono Nerd Font"
+font-size = 13
+window-padding-x = 14
+window-padding-y = 14
+
+cursor-style = block
+cursor-style-blink = false
+mouse-scroll-multiplier = 0.95
+
+macos-option-as-alt = true
+macos-titlebar-style = hidden
+confirm-close-surface = false
+resize-overlay = never

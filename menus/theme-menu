@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$DIR/omarchy-lib.sh"
+
+root="$(omarchy_root)"
+
+themes=()
+while IFS= read -r t; do
+  themes+=("$t")
+done < <(find "$root/theme" -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sort)
+
+if [ "${#themes[@]}" -eq 0 ]; then
+  notify "Тема" "В $root/theme нет тем"
+  exit 1
+fi
+
+choice="$(choose "Тема Omarchy" "${themes[@]}")"
+[ -z "$choice" ] && exit 0
+
+exec "$root/theme/theme-set" "$choice"
