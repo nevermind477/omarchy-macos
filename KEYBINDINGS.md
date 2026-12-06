@@ -79,6 +79,7 @@
 | Переключатели | `Alt+Ctrl+O` | `SUPER+Ctrl+O` |
 | Железо | `Alt+Ctrl+H` | `SUPER+Ctrl+H` |
 | Аудио | `Alt+Ctrl+A` | `SUPER+Ctrl+A` |
+| Эмодзи | `Alt+Ctrl+E` | `SUPER+Ctrl+E` |
 | Bluetooth | `Alt+Ctrl+B` | `SUPER+Ctrl+B` |
 | Wi-Fi | `Alt+Ctrl+W` | `SUPER+Ctrl+W` |
 | btop | `Alt+Ctrl+T` | `SUPER+Ctrl+T` |
@@ -98,7 +99,7 @@
 |---|---|
 | Копировать / вставить / вырезать | `Cmd+C` / `Cmd+V` / `Cmd+X` |
 | Менеджер буфера (Maccy) | назначь в Maccy `Option+Ctrl+V` |
-| Эмодзи | `Ctrl+Cmd+Space` |
+| Эмодзи | `Alt+Ctrl+E` или `Ctrl+Cmd+Space` |
 
 В Omarchy `SUPER+C/V/X` отправляют `Ctrl+Insert/Shift+Insert/Ctrl+X`. На macOS нативные `Cmd+C/V/X` работают во всех приложениях, поэтому эти бинды не перехватываются.
 

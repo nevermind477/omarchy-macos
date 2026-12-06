@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$DIR/omarchy-lib.sh"
+
+if ! osascript -e 'tell application "System Events" to keystroke space using {control down, command down}' >/dev/null 2>&1; then
+  notify "Эмодзи" "Разреши Automation для osascript или нажми Ctrl+Cmd+Space"
+fi
