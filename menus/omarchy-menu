@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -eo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$DIR/omarchy-lib.sh"
 
@@ -15,6 +15,7 @@ choice="$(choose "Omarchy" \
   "Wi-Fi" \
   "Железо" \
   "Клавиши" \
+  "Диктовка" \
   "Напоминания")"
 
 [ -z "$choice" ] && exit 0
@@ -31,5 +32,6 @@ case "$choice" in
   "Wi-Fi") exec "$DIR/hardware-menu" wifi ;;
   "Железо") exec "$DIR/hardware-menu" ;;
   "Клавиши") exec "$DIR/keybindings-menu" ;;
+  "Диктовка") exec "$DIR/toggle-dictation" ;;
   "Напоминания") exec "$DIR/reminder-menu" ;;
 esac

@@ -138,6 +138,7 @@ open -a AeroSpace
 | Lock | `Alt+Ctrl+L` |
 | btop | `Alt+Ctrl+T` |
 | Скриншот | `Alt+Ctrl+C` |
+| Эмодзи | `Alt+Ctrl+E` |
 
 ## Меню Omarchy
 

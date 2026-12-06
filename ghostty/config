@@ -1,5 +1,5 @@
 # ~/.config/ghostty/config
-config-file = ?"~/.config/omarchy/current/theme/ghostty.conf"
+config-file = ?~/.config/omarchy/current/theme/ghostty.conf
 
 font-family = "JetBrainsMono Nerd Font"
 font-size = 13

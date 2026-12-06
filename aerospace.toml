@@ -160,7 +160,7 @@ alt-ctrl-shift-r = 'exec-and-forget open -a Reminders'
 alt-ctrl-shift-t = 'exec-and-forget ~/.local/bin/show-time'
 alt-ctrl-shift-b = 'exec-and-forget ~/.local/bin/show-battery'
 alt-ctrl-shift-w = 'exec-and-forget ~/.local/bin/show-weather'
-alt-ctrl-x = 'exec-and-forget ~/.local/bin/toggle-dictation'
+# Alt+Ctrl+X не перехватываем: этот хоткей принадлежит superwhisper.
 
 # ── Сервис ────────────────────────────────────────────────────────
 alt-shift-r = 'reload-config'

@@ -93,6 +93,8 @@
 | Диктовка | `Alt+Ctrl+X` | `SUPER+Ctrl+X` |
 | Перезагрузить конфиг AeroSpace | `Alt+Shift+R` | — |
 
+`Alt+Ctrl+X` не перехватывается AeroSpace — его обрабатывает сам superwhisper.
+
 ## Буфер обмена
 
 | Действие | macOS |

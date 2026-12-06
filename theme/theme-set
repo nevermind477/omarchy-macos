@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -eo pipefail
 
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
@@ -58,7 +58,7 @@ fi
 # --- Neovim (LazyVim) ---
 if [ -f "$SRC/neovim.lua" ]; then
   mkdir -p "$HOME/.config/nvim/lua/plugins"
-  cp "$SRC/neovim.lua" "$HOME/.config/nvim/lua/plugins/theme.lua"
+  cp "$SRC/neovim.lua" "$HOME/.config/nvim/lua/plugins/omarchy-theme.lua"
 fi
 
 # --- JankyBorders ---

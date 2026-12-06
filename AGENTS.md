@@ -87,7 +87,7 @@ bash install.sh
 
 **Input Monitoring** — Karabiner-Elements.
 
-**Screen Recording** — Shottr, superwhisper (если нужен), Screenshot.
+**Screen Recording** — Shottr, superwhisper (если нужен), Screenshot. Для скриншотов из меню (`Alt+Ctrl+C`) добавь в Screen Recording также **AeroSpace**.
 
 **Automation** — при первом запуске меню macOS спросит разрешение для `osascript`/Ghostty. Разреши управление `System Events`, `Reminders`, `System Settings`.
 
@@ -198,6 +198,7 @@ sketchybar --query bar
 - `toggle-menu` — тема, бар, caffeinate, звук;
 - `hardware-menu` — батарея, аудио, Bluetooth, Wi-Fi, настройки;
 - `reminder-menu` — напоминания;
+- `emoji` — системная панель эмодзи;
 - `show-time`, `show-battery`, `show-weather` — уведомления.
 
 Если меню не открывается, запусти его вручную из терминала и покажи ошибку:

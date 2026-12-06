@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
-source "$HOME/.config/sketchybar/colors.sh"
+if [ -f "$HOME/.config/sketchybar/colors.sh" ]; then
+  source "$HOME/.config/sketchybar/colors.sh"
+fi
+BAR_BG="${BAR_BG:-0xff121212}"
+FG="${FG:-0xffbebebe}"
+DIM="${DIM:-0xff8a8a8d}"
+ACCENT="${ACCENT:-0xffe68e0d}"
 
 sid="${1:-}"
 [ -z "$sid" ] && exit 0

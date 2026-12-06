@@ -44,11 +44,9 @@ link() {
 
 echo "Linking configs..."
 link "$REPO/aerospace.toml" "$HOME/.aerospace.toml"
-link "$REPO/borders/bordersrc" "$CONFIG/borders/bordersrc"
 link "$REPO/ghostty/config" "$CONFIG/ghostty/config"
 link "$REPO/sketchybar/sketchybarrc" "$CONFIG/sketchybar/sketchybarrc"
 link "$REPO/sketchybar/plugins" "$CONFIG/sketchybar/plugins"
-link "$REPO/sketchybar/colors.sh" "$CONFIG/sketchybar/colors.sh"
 link "$REPO/starship.toml" "$CONFIG/starship.toml"
 link "$REPO/tmux/tmux.conf" "$CONFIG/tmux/tmux.conf"
 link "$REPO/tmux/tmux.conf" "$HOME/.tmux.conf"
@@ -59,11 +57,7 @@ link "$REPO/KEYBINDINGS.md" "$CONFIG/omarchy/KEYBINDINGS.md"
 
 for f in "$REPO"/menus/*; do
   [ -f "$f" ] || continue
-  name="$(basename "$f")"
-  if [ "$name" = "lib.sh" ]; then
-    name="omarchy-lib.sh"
-  fi
-  link "$f" "$HOME/.local/bin/$name"
+  link "$f" "$HOME/.local/bin/$(basename "$f")"
 done
 
 for d in "$REPO"/theme/*/; do
