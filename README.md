@@ -86,6 +86,8 @@ killall SystemUIServer
 
 После `spans-displays` нужен **logout**. Расположи мониторы так, чтобы у каждого был свободный угол снизу: AeroSpace прячет там окна невидимых воркспейсов.
 
+Для `Alt+Ctrl+L` включи **System Settings → Lock Screen → Require password immediately** — иначе экран просто погаснет без блокировки.
+
 `_HIHideMenuBar` убирает нативный menu bar, чтобы не было двух баров. Если хочешь оставить его видимым, поставь `y_offset=24` в `sketchybarrc`.
 
 ### 4. Хоткеи приложений

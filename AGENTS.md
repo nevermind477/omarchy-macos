@@ -122,6 +122,8 @@ killall SystemUIServer
 
 После `spans-displays` нужен **logout**. Спроси пользователя и не делай logout сам.
 
+Для `Alt+Ctrl+L` попроси включить **System Settings → Lock Screen → Require password immediately**.
+
 Также попроси расположить мониторы в System Settings → Displays так, чтобы у каждого был свободный угол снизу: AeroSpace прячет там окна невидимых воркспейсов.
 
 ### 4.4. Горячие клавиши приложений

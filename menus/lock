@@ -3,8 +3,12 @@ set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$DIR/omarchy-lib.sh"
 
-if [ -x "/System/Library/CoreServices/Menu Extras/User.menu/Contents/Resources/CGSession" ]; then
-  "/System/Library/CoreServices/Menu Extras/User.menu/Contents/Resources/CGSession" -suspend
+CGSESSION="/System/Library/CoreServices/Menu Extras/User.menu/Contents/Resources/CGSession"
+
+if [ -x "$CGSESSION" ]; then
+  "$CGSESSION" -suspend
+elif osascript -e 'tell application "System Events" to keystroke "q" using {control down, command down}' >/dev/null 2>&1; then
+  :
 else
   pmset displaysleepnow
 fi
