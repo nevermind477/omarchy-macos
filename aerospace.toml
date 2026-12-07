@@ -14,13 +14,7 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 automatically-unhide-macos-hidden-apps = true
 persistent-workspaces = ['1','2','3','4','5','6','7','8','9','10','S']
 
-after-startup-command = [
-  'exec-and-forget /bin/bash -c "PATH=/opt/homebrew/bin:/usr/local/bin:$PATH sketchybar --trigger aerospace_workspace_change"'
-]
-
-exec-on-workspace-change = ['/bin/bash', '-c',
-  'PATH=/opt/homebrew/bin:/usr/local/bin:$PATH sketchybar --trigger aerospace_workspace_change FOCUSED=$AEROSPACE_FOCUSED_WORKSPACE'
-]
+after-startup-command = []
 
 [gaps]
 inner.horizontal = 5
@@ -34,7 +28,7 @@ outer.right = 10
 # ── Запуск приложений ─────────────────────────────────────────────
 alt-enter = 'exec-and-forget open -na Ghostty'
 alt-ctrl-enter = 'exec-and-forget open -na Ghostty --args -e /bin/zsh -lc "tmux new -A -s main"'
-alt-shift-enter = 'exec-and-forget open -a Safari'
+alt-shift-enter = 'exec-and-forget open -a Zen'
 alt-shift-f = 'exec-and-forget open -a Finder'
 alt-shift-y = 'exec-and-forget open -na Ghostty --args -e /bin/zsh -lc "yazi"'
 alt-shift-n = 'exec-and-forget open -na Ghostty --args -e /bin/zsh -lc "nvim"'
@@ -141,7 +135,6 @@ alt-shift-equal = 'resize height +50'
 alt-shift-backtick = 'exec-and-forget ~/.local/bin/omarchy-menu'
 alt-esc = 'exec-and-forget ~/.local/bin/system-menu'
 alt-k = 'exec-and-forget ~/.local/bin/keybindings-menu'
-alt-shift-space = 'exec-and-forget ~/.local/bin/toggle-bar'
 alt-ctrl-space = 'exec-and-forget ~/.local/bin/background-menu'
 alt-shift-ctrl-space = 'exec-and-forget ~/.local/bin/theme-menu'
 alt-ctrl-c = 'exec-and-forget ~/.local/bin/capture-menu'

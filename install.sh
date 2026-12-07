@@ -45,14 +45,11 @@ link() {
 echo "Linking configs..."
 link "$REPO/aerospace.toml" "$HOME/.aerospace.toml"
 link "$REPO/ghostty/config" "$CONFIG/ghostty/config"
-link "$REPO/sketchybar/sketchybarrc" "$CONFIG/sketchybar/sketchybarrc"
-link "$REPO/sketchybar/plugins" "$CONFIG/sketchybar/plugins"
 link "$REPO/starship.toml" "$CONFIG/starship.toml"
 link "$REPO/tmux/tmux.conf" "$CONFIG/tmux/tmux.conf"
 link "$REPO/tmux/tmux.conf" "$HOME/.tmux.conf"
 link "$REPO/zsh/omarchy.zsh" "$CONFIG/zsh/omarchy.zsh"
 link "$REPO/theme/theme-set" "$HOME/.local/bin/theme-set"
-link "$REPO/theme/toggle-bar" "$HOME/.local/bin/toggle-bar"
 link "$REPO/KEYBINDINGS.md" "$CONFIG/omarchy/KEYBINDINGS.md"
 
 for f in "$REPO"/menus/*; do
@@ -88,12 +85,8 @@ if [ ! -d "$CONFIG/nvim" ]; then
   rm -rf "$CONFIG/nvim/.git"
 fi
 
-chmod +x "$REPO/theme/theme-set" "$REPO/theme/toggle-bar"
+chmod +x "$REPO/theme/theme-set"
 chmod +x "$REPO"/menus/*
-chmod +x "$REPO/sketchybar/sketchybarrc" "$REPO"/sketchybar/plugins/*.sh
-
-brew services start borders >/dev/null 2>&1 || true
-brew services start sketchybar >/dev/null 2>&1 || true
 
 "$REPO/theme/theme-set" matte-black || true
 
@@ -102,7 +95,7 @@ cat <<'EOF'
 Done.
 
 Manual steps:
-1. Grant Accessibility to AeroSpace, borders, sketchybar, Raycast, AltTab.
+1. Grant Accessibility to AeroSpace, Raycast, AltTab.
 2. System Settings -> Displays: disable "Displays have separate Spaces", then log out.
 3. Set Raycast to Cmd+Space, Raycast Clipboard History to Cmd+Ctrl+V, AltTab to Option+`.
 4. Start AeroSpace and check: Alt+Enter, Alt+1..0, Alt+Tab, Alt+Shift+`, Alt+K.

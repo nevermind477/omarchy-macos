@@ -61,34 +61,6 @@ if [ -f "$SRC/neovim.lua" ]; then
   cp "$SRC/neovim.lua" "$HOME/.config/nvim/lua/plugins/omarchy-theme.lua"
 fi
 
-# --- JankyBorders ---
-mkdir -p "$HOME/.config/borders"
-cat > "$HOME/.config/borders/bordersrc" <<EOF
-#!/usr/bin/env bash
-options=(
-  style=round
-  width=6.0
-  hidpi=on
-  active_color=0xff$(hex "$(get accent)")
-  inactive_color=0xff$(hex "$(get color8)")
-)
-borders "\${options[@]}"
-EOF
-chmod +x "$HOME/.config/borders/bordersrc"
-brew services restart borders >/dev/null 2>&1 || true
-
-# --- Sketchybar ---
-mkdir -p "$HOME/.config/sketchybar"
-cat > "$HOME/.config/sketchybar/colors.sh" <<EOF
-BAR_BG=0xff$(hex "$(get background)")
-FG=0xff$(hex "$(get foreground)")
-DIM=0xff$(hex "$(get color8)")
-ACCENT=0xff$(hex "$(get accent)")
-EOF
-if command -v sketchybar >/dev/null 2>&1; then
-  sketchybar --reload >/dev/null 2>&1 || brew services restart sketchybar >/dev/null 2>&1 || true
-fi
-
 # --- Wallpaper ---
 WALL_DIRS=()
 [ -d "$SRC/backgrounds" ] && WALL_DIRS+=("$SRC/backgrounds")

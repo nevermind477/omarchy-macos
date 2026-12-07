@@ -1,6 +1,6 @@
 # AGENTS.md — инструкция для AI-агента на macOS
 
-Ты настраиваешь Mac пользователя так, чтобы он ощущался как **Omarchy**: тайлинг, бар, тема Matte Black, меню и хоткеи. Репозиторий: `https://github.com/nevermind477/omarchy-macos`.
+Ты настраиваешь Mac пользователя так, чтобы он ощущался как **Omarchy**: тайлинг, тема Matte Black, меню и хоткеи. Репозиторий: `https://github.com/nevermind477/omarchy-macos`.
 
 Читай этот файл целиком, затем `README.md` и `KEYBINDINGS.md`. Не импровизируй с путями и не перезаписывай чужие конфиги без бэкапа.
 
@@ -22,7 +22,7 @@ xcode-select -p
 command -v brew
 ```
 
-Нужны macOS 14+ (AeroSpace и JankyBorders), Xcode Command Line Tools, Homebrew. Если CLT нет:
+Нужны macOS 14+ (AeroSpace), Xcode Command Line Tools, Homebrew. Если CLT нет:
 
 ```bash
 xcode-select --install
@@ -55,7 +55,6 @@ bash install.sh
 - кладёт скрипты меню в `~/.local/bin`;
 - добавляет `source` в `~/.zshrc`;
 - ставит LazyVim starter, если `~/.config/nvim` ещё нет;
-- запускает `borders` и `sketchybar`;
 - применяет тему `matte-black`.
 
 Если `brew bundle` упал — покажи пользователю ошибку и не продолжай, пока пакет не установится.
@@ -67,20 +66,12 @@ bash install.sh
 **System Settings → Privacy & Security → Accessibility** — включи:
 
 - AeroSpace
-- borders (`/opt/homebrew/bin/borders`)
-- sketchybar (`/opt/homebrew/bin/sketchybar`)
 - Raycast
 - AltTab
 
 **Screen Recording** — Shottr, Screenshot. Для скриншотов из меню (`Alt+Ctrl+C`) добавь в Screen Recording также **AeroSpace**.
 
 **Automation** — при первом запуске меню macOS спросит разрешение для `osascript`/Ghostty. Разреши управление `System Events`, `Reminders`, `System Settings`.
-
-После разрешений:
-
-```bash
-brew services restart borders sketchybar
-```
 
 ### 4.2. Системные настройки
 
@@ -98,8 +89,8 @@ defaults write -g InitialKeyRepeat -int 15
 defaults write -g ApplePressAndHoldEnabled -bool false
 defaults write -g AppleKeyboardUIMode -int 3
 
-# menu bar автоскрывается, чтобы не было двух баров
-defaults write -g _HIHideMenuBar -bool true
+# menu bar остаётся видимым: AeroSpace показывает в нём имя активного воркспейса
+defaults write -g _HIHideMenuBar -bool false
 
 killall Dock
 killall SystemUIServer
@@ -149,11 +140,9 @@ aerospace reload-config
 ## 6. Проверка
 
 ```bash
-brew services list | grep -E 'borders|sketchybar'
-ls -l ~/.aerospace.toml ~/.config/ghostty/config ~/.config/sketchybar/sketchybarrc
+ls -l ~/.aerospace.toml ~/.config/ghostty/config
 ls -l ~/.local/bin | head -40
 aerospace list-workspaces --all
-sketchybar --query bar
 ```
 
 Попроси пользователя проверить вживую:
@@ -179,7 +168,7 @@ sketchybar --query bar
 - `background-menu` — обои из `backgrounds/` или любой файл;
 - `theme-menu` — выбор темы;
 - `capture-menu` — скриншоты/запись/пипетка;
-- `toggle-menu` — тема, бар, caffeinate, звук;
+- `toggle-menu` — тема, caffeinate, звук;
 - `hardware-menu` — батарея, аудио, Bluetooth, Wi-Fi, настройки;
 - `reminder-menu` — напоминания;
 - `emoji` — системная панель эмодзи;
@@ -197,7 +186,7 @@ sketchybar --query bar
 theme-set matte-black
 ```
 
-`theme-set` обновляет Ghostty, btop, Neovim (LazyVim), JankyBorders, sketchybar, обои и тёмный режим. Ghostty перечитывает конфиг по `SIGUSR2`.
+`theme-set` обновляет Ghostty, btop, Neovim (LazyVim), обои и тёмный режим. Ghostty перечитывает конфиг по `SIGUSR2`.
 
 Добавить тему Omarchy:
 
@@ -213,9 +202,6 @@ theme-set gruvbox
 | Симптом | Что проверить |
 |---|---|
 | Хоткеи не работают | AeroSpace в Accessibility? AeroSpace запущен? |
-| Нет рамок окон | `borders` в Accessibility; `brew services restart borders` |
-| Бар пустой/не появляется | `sketchybar --reload`; `~/.config/sketchybar/colors.sh`; PATH |
-| Бар под вырезом | добавь `notch_display_height=30` в `sketchybar --bar` |
 | Тема не применилась к Ghostty | `killall -SIGUSR2 ghostty`; проверь `~/.config/omarchy/current/theme/ghostty.conf` |
 | Меню не открываются | запусти скрипт вручную; разреши Automation для `osascript` |
 | AeroSpace не видит конфиг | `ls -l ~/.aerospace.toml`; `aerospace reload-config` |
@@ -229,7 +215,6 @@ theme-set gruvbox
 - [ ] Accessibility выдана всем из списка.
 - [ ] `spans-displays` = true, пользователь разлогинился.
 - [ ] AeroSpace запущен и видит воркспейсы.
-- [ ] borders и sketchybar работают как сервисы.
 - [ ] Raycast на `Cmd+Space`, буфер обмена Raycast на `Cmd+Ctrl+V`, AltTab на `Option+\``.
 - [ ] `theme-set matte-black` применён.
 - [ ] Пользователь проверил `Alt+Enter`, `Alt+1`, `Alt+Shift+~`, `Alt+K`, `Alt+Esc`.

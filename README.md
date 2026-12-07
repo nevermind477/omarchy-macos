@@ -1,6 +1,6 @@
 # Omarchy-style macOS
 
-Готовый набор конфигов, чтобы macOS ощущалась как [Omarchy](https://github.com/omacom/omarchy): AeroSpace вместо Hyprland, sketchybar вместо Waybar, Ghostty, Raycast, тема **Matte Black**, меню Omarchy и полный набор хоткеев.
+Готовый набор конфигов, чтобы macOS ощущалась как [Omarchy](https://github.com/omacom/omarchy): AeroSpace вместо Hyprland, штатный menu bar macOS, Ghostty, Raycast, тема **Matte Black**, меню Omarchy и полный набор хоткеев.
 
 Репозиторий: `https://github.com/nevermind477/omarchy-macos`
 
@@ -9,21 +9,18 @@
 ```
 Brewfile                  # пакеты и приложения
 aerospace.toml            # тайлинг, воркспейсы, хоткеи
-borders/bordersrc         # цветные рамки окон
 ghostty/config            # терминал
-sketchybar/               # бар: воркспейсы 1–10/S, приложение, часы, батарея, звук
 zsh/omarchy.zsh           # starship, zoxide, fzf, eza/bat-алиасы
 starship.toml             # промпт из Omarchy
 tmux/tmux.conf            # tmux из Omarchy
 theme/matte-black/        # colors.toml, neovim.lua, btop.theme
 theme/theme-set           # применение темы
-theme/toggle-bar          # скрыть/показать бар
 menus/                    # системные меню Omarchy (osascript)
 backgrounds/              # обои Matte Black
 KEYBINDINGS.md            # полная таблица хоткеев
 AGENTS.md                 # инструкция для AI-агента на macOS
 SETUP_PROMPT.md           # готовый промпт для агента
-install.sh                # установка, симлинки, сервисы
+install.sh                # установка и симлинки
 ```
 
 ## Быстрая установка
@@ -36,7 +33,7 @@ bash install.sh
 
 Или через AI-агента: скопируй `SETUP_PROMPT.md` в агента, который умеет работать в терминале на Mac.
 
-Скрипт поставит Homebrew-пакеты, разложит симлинки, поставит LazyVim starter, запустит `borders` и `sketchybar`, применит Matte Black.
+Скрипт поставит Homebrew-пакеты, разложит симлинки, поставит LazyVim starter и применит Matte Black. Браузер по `Alt+Shift+Enter` — **Zen**.
 
 `SUPER` в Omarchy здесь — физический **Option (Alt)**. Caps Lock не переназначается.
 
@@ -47,16 +44,10 @@ bash install.sh
 **System Settings → Privacy & Security → Accessibility**:
 
 - AeroSpace
-- borders
-- sketchybar
 - Raycast
 - AltTab
 
 Shottr нужен **Screen Recording**. При первом запуске меню разреши Automation для `osascript`/Ghostty.
-
-```bash
-brew services restart borders sketchybar
-```
 
 ### 2. Настройки macOS под AeroSpace
 
@@ -68,7 +59,6 @@ defaults write -g KeyRepeat -int 2
 defaults write -g InitialKeyRepeat -int 15
 defaults write -g ApplePressAndHoldEnabled -bool false
 defaults write -g AppleKeyboardUIMode -int 3
-defaults write -g _HIHideMenuBar -bool true
 killall Dock
 killall SystemUIServer
 ```
@@ -77,7 +67,7 @@ killall SystemUIServer
 
 Для `Alt+Ctrl+L` включи **System Settings → Lock Screen → Require password immediately** — иначе экран просто погаснет без блокировки.
 
-`_HIHideMenuBar` убирает нативный menu bar, чтобы не было двух баров. Если хочешь оставить его видимым, поставь `y_offset=24` в `sketchybarrc`.
+Стандартный menu bar остаётся видимым: AeroSpace показывает в нём имя активного воркспейса (`1`–`10`, `S`).
 
 ### 3. Хоткеи приложений
 
@@ -106,7 +96,7 @@ open -a AeroSpace
 |---|---|
 | Терминал | `Alt+Enter` |
 | tmux | `Alt+Ctrl+Enter` |
-| Браузер | `Alt+Shift+Enter` |
+| Браузер (Zen) | `Alt+Shift+Enter` |
 | Finder | `Alt+Shift+F` |
 | Закрыть окно | `Alt+W` |
 | Фокус | `Alt+←/→/↑/↓` |
@@ -116,13 +106,12 @@ open -a AeroSpace
 | Молчаливый перенос | `Alt+Ctrl+Shift+1..0` |
 | Скретчпад | `Alt+S`, перенос — `Alt+Shift+S` |
 | Следующий/предыдущий воркспейс | `Alt+Tab` / `Alt+Shift+Tab` |
-| Floating / fullscreen / split | `Alt+T` / `Alt+F` / `Alt+J` |
+| Floating / fullscreen | `Alt+T` / `Alt+F` |
 | Главное меню | `Alt+Shift+~` |
 | Системное меню | `Alt+Esc` |
 | Клавиши | `Alt+K` |
 | Обои | `Alt+Ctrl+Space` |
 | Тема | `Alt+Shift+Ctrl+Space` |
-| Скрыть бар | `Alt+Shift+Space` |
 | Lock | `Alt+Ctrl+L` |
 | btop | `Alt+Ctrl+T` |
 | Скриншот | `Alt+Ctrl+C` |
@@ -138,7 +127,7 @@ open -a AeroSpace
 - `Alt+Ctrl+Space` — обои (Matte Black, случайные, выбрать файл).
 - `Alt+Shift+Ctrl+Space` — тема.
 - `Alt+Ctrl+C` — скриншот/запись/пипетка.
-- `Alt+Ctrl+O` — переключатели: тема, бар, caffeinate, звук.
+- `Alt+Ctrl+O` — переключатели: тема, caffeinate, звук.
 - `Alt+Ctrl+H` — железо: батарея, аудио, Bluetooth, Wi-Fi, настройки.
 - `Alt+Ctrl+R` — напоминания.
 - `Alt+Ctrl+Shift+T/B/W` — время, батарея, погода.
@@ -153,7 +142,7 @@ theme-set matte-black
 
 Или `Alt+Shift+Ctrl+Space` — выбор темы.
 
-`theme-set` обновляет Ghostty, btop, Neovim (LazyVim), JankyBorders, sketchybar, обои и тёмный режим.
+`theme-set` обновляет Ghostty, btop, Neovim (LazyVim), обои и тёмный режим.
 
 Добавить тему Omarchy:
 

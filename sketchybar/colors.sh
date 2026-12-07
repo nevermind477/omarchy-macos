@@ -1,4 +1,0 @@
-BAR_BG=0xff121212
-FG=0xffbebebe
-DIM=0xff8a8a8d
-ACCENT=0xffe68e0d

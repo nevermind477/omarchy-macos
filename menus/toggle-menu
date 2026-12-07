@@ -5,7 +5,6 @@ source "$DIR/omarchy-lib.sh"
 
 choice="$(choose "Переключатели" \
   "Тёмная/светлая тема" \
-  "Скрыть/показать бар" \
   "Не давать Mac уснуть" \
   "Звук вкл/выкл")"
 
@@ -14,9 +13,6 @@ choice="$(choose "Переключатели" \
 case "$choice" in
   "Тёмная/светлая тема")
     osascript -e 'tell application "System Events" to tell appearance preferences to set dark mode to not dark mode' >/dev/null 2>&1 || true
-    ;;
-  "Скрыть/показать бар")
-    exec "$DIR/toggle-bar"
     ;;
   "Не давать Mac уснуть")
     exec "$DIR/toggle-idle"

@@ -10,7 +10,7 @@
 |---|---|---|
 | Терминал | `Alt+Enter` | `SUPER+Return` |
 | tmux | `Alt+Ctrl+Enter` | `SUPER+Alt+Return` |
-| Браузер | `Alt+Shift+Enter` | `SUPER+Shift+Return` |
+| Браузер (Zen) | `Alt+Shift+Enter` | `SUPER+Shift+Return` |
 | Finder | `Alt+Shift+F` | `SUPER+Shift+F` |
 | yazi | `Alt+Shift+Y` | `SUPER+Shift+F` (file manager) |
 | Neovim | `Alt+Shift+N` | `SUPER+Shift+N` |
@@ -70,7 +70,6 @@
 | Главное меню | `Alt+Shift+~` | `SUPER+Alt+Space` |
 | Система | `Alt+Esc` | `SUPER+Esc` |
 | Клавиши | `Alt+K` | `SUPER+K` |
-| Скрыть/показать бар | `Alt+Shift+Space` | `SUPER+Shift+Space` |
 | Обои | `Alt+Ctrl+Space` | `SUPER+Ctrl+Space` |
 | Тема | `Alt+Shift+Ctrl+Space` | `SUPER+Shift+Ctrl+Space` |
 | Скриншот | `Alt+Ctrl+C` | `SUPER+Ctrl+C` |

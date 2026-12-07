@@ -1,10 +1,7 @@
 tap "nikitabobko/tap"
-tap "FelixKratz/formulae"
 
-# тайлинг и бар
+# тайлинг
 cask "aerospace"
-brew "borders"
-brew "sketchybar"
 
 # клавиатура, лаунчер, мелочи
 # raycast уже установлен вручную (2.14.0); CDN x.raycast-releases.com отдаёт 403
