@@ -1,8 +1,8 @@
 # ~/.aerospace.toml
 # Omarchy-style AeroSpace config for macOS
 #
-# Модификатор: Caps Lock -> Option (см. README, шаг 1).
-# В комментариях ниже SUPER = Caps Lock, ALT = физический Option.
+# Модификатор: физический Option (см. README).
+# В комментариях ниже SUPER = ALT = Option.
 #
 # Полная таблица хоткеев: KEYBINDINGS.md (открывается по Alt+K).
 
@@ -46,7 +46,6 @@ alt-shift-p = 'exec-and-forget open -a Photos'
 # ── Окна ──────────────────────────────────────────────────────────
 alt-w = 'close'
 ctrl-alt-backspace = 'close-all-windows-but-current'
-alt-j = 'split opposite'
 alt-t = 'layout floating tiling'
 alt-f = 'fullscreen'
 alt-ctrl-f = 'fullscreen'
@@ -160,7 +159,7 @@ alt-ctrl-shift-r = 'exec-and-forget open -a Reminders'
 alt-ctrl-shift-t = 'exec-and-forget ~/.local/bin/show-time'
 alt-ctrl-shift-b = 'exec-and-forget ~/.local/bin/show-battery'
 alt-ctrl-shift-w = 'exec-and-forget ~/.local/bin/show-weather'
-# Alt+Ctrl+X не перехватываем: этот хоткей принадлежит superwhisper.
+# Alt+Ctrl+X свободен.
 
 # ── Сервис ────────────────────────────────────────────────────────
 alt-shift-r = 'reload-config'

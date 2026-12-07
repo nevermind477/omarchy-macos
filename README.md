@@ -36,40 +36,29 @@ bash install.sh
 
 Или через AI-агента: скопируй `SETUP_PROMPT.md` в агента, который умеет работать в терминале на Mac.
 
-Скрипт поставит Homebrew-пакеты, разложит симлинки, создаст правило Karabiner, поставит LazyVim starter, запустит `borders` и `sketchybar`, применит Matte Black.
+Скрипт поставит Homebrew-пакеты, разложит симлинки, поставит LazyVim starter, запустит `borders` и `sketchybar`, применит Matte Black.
+
+`SUPER` в Omarchy здесь — физический **Option (Alt)**. Caps Lock не переназначается.
 
 ## Ручные шаги
 
-### 1. Karabiner: Caps Lock → Option
-
-`install.sh` создаёт `~/.config/karabiner/assets/complex_modifications/caps-option.json`.
-
-Открой **Karabiner-Elements → Complex Modifications → Add rule** и включи **«Caps Lock → Option (tap = Caps Lock)»**.
-
-Почему Option: на SUPER в Omarchy три слоя (`SUPER+Shift`, `SUPER+Ctrl`, `SUPER+Alt`). Caps → Option оставляет свободными Shift, Ctrl и Cmd. Слой `SUPER+Alt` физически совпадает с `SUPER`, поэтому несколько редких биндов перенесены на `SUPER+Ctrl+Shift` (см. `KEYBINDINGS.md`).
-
-Минус: `Option+←/→` в тексте двигает по словам, а AeroSpace забирает их на фокус окон. Если мешает — в `aerospace.toml` закомментируй стрелки и раскомментируй vim-вариант `Alt+H/J/K/L`.
-
-### 2. Разрешения
+### 1. Разрешения
 
 **System Settings → Privacy & Security → Accessibility**:
 
 - AeroSpace
-- Karabiner-Elements
 - borders
 - sketchybar
 - Raycast
-- Maccy
 - AltTab
-- superwhisper (если установлен)
 
-Karabiner также нужен **Input Monitoring**, Shottr — **Screen Recording**. При первом запуске меню разреши Automation для `osascript`/Ghostty.
+Shottr нужен **Screen Recording**. При первом запуске меню разреши Automation для `osascript`/Ghostty.
 
 ```bash
 brew services restart borders sketchybar
 ```
 
-### 3. Настройки macOS под AeroSpace
+### 2. Настройки macOS под AeroSpace
 
 ```bash
 defaults write com.apple.spaces spans-displays -bool true
@@ -90,19 +79,18 @@ killall SystemUIServer
 
 `_HIHideMenuBar` убирает нативный menu bar, чтобы не было двух баров. Если хочешь оставить его видимым, поставь `y_offset=24` в `sketchybarrc`.
 
-### 4. Хоткеи приложений
+### 3. Хоткеи приложений
 
 | Приложение | Настройка |
 |---|---|
-| Raycast | `Option+Space` |
-| Maccy | `Option+Ctrl+V` |
+| Raycast | `Cmd+Space` (Spotlight перевести на другую) |
+| Raycast Clipboard History | `Cmd+Ctrl+V` |
 | AltTab | `Option+\`` (Option+Backtick) |
-| superwhisper | `Option+Ctrl+X` |
 | Ice | по желанию, чтобы скрыть лишние иконки |
 
 `Option+Tab` занят воркспейсами AeroSpace, поэтому AltTab — на `Option+\``.
 
-### 5. Запуск
+### 4. Запуск
 
 ```bash
 open -a AeroSpace

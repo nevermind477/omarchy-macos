@@ -53,7 +53,6 @@ bash install.sh
 - ставит пакеты из `Brewfile`;
 - линкует конфиги в `~/.config`, `~/.aerospace.toml`, `~/.tmux.conf`;
 - кладёт скрипты меню в `~/.local/bin`;
-- создаёт правило Karabiner `caps-option.json`;
 - добавляет `source` в `~/.zshrc`;
 - ставит LazyVim starter, если `~/.config/nvim` ещё нет;
 - запускает `borders` и `sketchybar`;
@@ -63,31 +62,17 @@ bash install.sh
 
 ## 4. Ручные шаги (обязательно)
 
-### 4.1. Karabiner: Caps Lock → Option
-
-1. Открой **Karabiner-Elements**.
-2. `Complex Modifications` → `Add rule`.
-3. Включи правило **«Caps Lock → Option (tap = Caps Lock)»**.
-4. Проверь: короткое нажатие Caps = Caps Lock, удержание + `1` = переключение воркспейса.
-
-Файл правила: `~/.config/karabiner/assets/complex_modifications/caps-option.json`.
-
-### 4.2. Разрешения
+### 4.1. Разрешения
 
 **System Settings → Privacy & Security → Accessibility** — включи:
 
 - AeroSpace
-- Karabiner-Elements
 - borders (`/opt/homebrew/bin/borders`)
 - sketchybar (`/opt/homebrew/bin/sketchybar`)
 - Raycast
-- Maccy
 - AltTab
-- superwhisper (если установлен)
 
-**Input Monitoring** — Karabiner-Elements.
-
-**Screen Recording** — Shottr, superwhisper (если нужен), Screenshot. Для скриншотов из меню (`Alt+Ctrl+C`) добавь в Screen Recording также **AeroSpace**.
+**Screen Recording** — Shottr, Screenshot. Для скриншотов из меню (`Alt+Ctrl+C`) добавь в Screen Recording также **AeroSpace**.
 
 **Automation** — при первом запуске меню macOS спросит разрешение для `osascript`/Ghostty. Разреши управление `System Events`, `Reminders`, `System Settings`.
 
@@ -97,7 +82,7 @@ bash install.sh
 brew services restart borders sketchybar
 ```
 
-### 4.3. Системные настройки
+### 4.2. Системные настройки
 
 ```bash
 # один macOS Space; AeroSpace эмулирует воркспейсы
@@ -126,16 +111,15 @@ killall SystemUIServer
 
 Также попроси расположить мониторы в System Settings → Displays так, чтобы у каждого был свободный угол снизу: AeroSpace прячет там окна невидимых воркспейсов.
 
-### 4.4. Горячие клавиши приложений
+### 4.3. Горячие клавиши приложений
 
 Попроси пользователя выставить:
 
 | Приложение | Настройка |
 |---|---|
-| Raycast | горячая клавиша `Option+Space` |
-| Maccy | шорткат `Option+Ctrl+V`, запуск при логине |
+| Raycast | горячая клавиша `Cmd+Space` (Spotlight перевести на другую) |
+| Raycast Clipboard History | шорткат `Cmd+Ctrl+V` |
 | AltTab | шорткат `Option+\`` (Option+Backtick) |
-| superwhisper | хоткей `Option+Ctrl+X` |
 | Shottr | по желанию; скриншоты можно делать через `Alt+Ctrl+C` |
 | Ice | по желанию: скрыть лишние иконки в menu bar |
 
@@ -228,8 +212,7 @@ theme-set gruvbox
 
 | Симптом | Что проверить |
 |---|---|
-| Хоткеи не работают | Karabiner-правило включено? AeroSpace в Accessibility? AeroSpace запущен? |
-| Caps работает как Caps | Правило Karabiner не включено или конфликтует другое правило |
+| Хоткеи не работают | AeroSpace в Accessibility? AeroSpace запущен? |
 | Нет рамок окон | `borders` в Accessibility; `brew services restart borders` |
 | Бар пустой/не появляется | `sketchybar --reload`; `~/.config/sketchybar/colors.sh`; PATH |
 | Бар под вырезом | добавь `notch_display_height=30` в `sketchybar --bar` |
@@ -243,12 +226,11 @@ theme-set gruvbox
 ## 10. Финальный чеклист
 
 - [ ] Homebrew и все пакеты установлены.
-- [ ] Karabiner: Caps → Option включён.
 - [ ] Accessibility выдана всем из списка.
 - [ ] `spans-displays` = true, пользователь разлогинился.
 - [ ] AeroSpace запущен и видит воркспейсы.
 - [ ] borders и sketchybar работают как сервисы.
-- [ ] Raycast на `Option+Space`, Maccy на `Option+Ctrl+V`, AltTab на `Option+\``.
+- [ ] Raycast на `Cmd+Space`, буфер обмена Raycast на `Cmd+Ctrl+V`, AltTab на `Option+\``.
 - [ ] `theme-set matte-black` применён.
 - [ ] Пользователь проверил `Alt+Enter`, `Alt+1`, `Alt+Shift+~`, `Alt+K`, `Alt+Esc`.
 - [ ] Пользователь знает, что `Alt+K` открывает таблицу хоткеев.

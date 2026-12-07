@@ -1,7 +1,6 @@
 # Хоткеи Omarchy-style macOS
 
-`SUPER` в Omarchy = **Caps Lock** (через Karabiner он превращается в Option).
-`ALT` = физический Option.
+`SUPER` и `ALT` = физический **Option** (Option/Alt). Caps Lock не переназначается.
 
 Коротко: нажми `Alt+K`, чтобы открыть этот файл в Ghostty.
 
@@ -19,9 +18,9 @@
 | Calendar | `Alt+Shift+C` | `SUPER+Shift+C` |
 | Mail | `Alt+Shift+E` | `SUPER+Shift+E` |
 | Photos | `Alt+Shift+P` | `SUPER+Shift+P` |
-| Raycast | `Alt+Space` | `SUPER+Space` |
+| Raycast | `Cmd+Space` | `SUPER+Space` |
 
-`Alt+Space` обрабатывает сам Raycast: в его настройках назначь горячую клавишу `Option+Space`.
+`Cmd+Space` обрабатывает сам Raycast: назначь в его настройках горячую клавишу `Cmd+Space`, а Spotlight переведи на другую.
 
 ## Окна
 
@@ -29,7 +28,6 @@
 |---|---|---|
 | Закрыть окно | `Alt+W` | |
 | Закрыть все, кроме активного | `Ctrl+Alt+Backspace` | в Omarchy `Ctrl+Alt+Delete` |
-| Разделить окно | `Alt+J` | |
 | Floating / tiling | `Alt+T` | |
 | Fullscreen | `Alt+F` | |
 | Tiled fullscreen | `Alt+Ctrl+F` | приближение |
@@ -90,17 +88,14 @@
 | Время | `Alt+Ctrl+Shift+T` | `SUPER+Ctrl+Alt+T` |
 | Батарея | `Alt+Ctrl+Shift+B` | `SUPER+Ctrl+Alt+B` |
 | Погода | `Alt+Ctrl+Shift+W` | `SUPER+Ctrl+Alt+W` |
-| Диктовка | `Alt+Ctrl+X` | `SUPER+Ctrl+X` |
 | Перезагрузить конфиг AeroSpace | `Alt+Shift+R` | — |
-
-`Alt+Ctrl+X` не перехватывается AeroSpace — его обрабатывает сам superwhisper.
 
 ## Буфер обмена
 
 | Действие | macOS |
 |---|---|
 | Копировать / вставить / вырезать | `Cmd+C` / `Cmd+V` / `Cmd+X` |
-| Менеджер буфера (Maccy) | назначь в Maccy `Option+Ctrl+V` |
+| Буфер обмена (Raycast Clipboard History) | `Cmd+Ctrl+V` |
 | Эмодзи | `Alt+Ctrl+E` или `Ctrl+Cmd+Space` |
 
 В Omarchy `SUPER+C/V/X` отправляют `Ctrl+Insert/Shift+Insert/Ctrl+X`. На macOS нативные `Cmd+C/V/X` работают во всех приложениях, поэтому эти бинды не перехватываются.

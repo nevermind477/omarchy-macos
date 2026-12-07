@@ -7,14 +7,12 @@ brew "borders"
 brew "sketchybar"
 
 # клавиатура, лаунчер, мелочи
-cask "karabiner-elements"
-cask "raycast"
-cask "maccy"
+# raycast уже установлен вручную (2.14.0); CDN x.raycast-releases.com отдаёт 403
+# cask "raycast"
 cask "shottr"
 cask "alt-tab"
 cask "jordanbaird-ice"
 cask "stats"
-cask "superwhisper"
 
 # терминал и CLI (набор Omarchy)
 cask "ghostty"

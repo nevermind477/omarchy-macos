@@ -74,24 +74,6 @@ defaults write com.apple.screencapture location "$HOME/Pictures/Screenshots" >/d
 defaults write com.apple.screencapture type png >/dev/null 2>&1 || true
 killall SystemUIServer >/dev/null 2>&1 || true
 
-mkdir -p "$HOME/.config/karabiner/assets/complex_modifications"
-cat > "$HOME/.config/karabiner/assets/complex_modifications/caps-option.json" <<'JSON'
-{
-  "description": "Caps Lock → Option (tap = Caps Lock)",
-  "manipulators": [
-    {
-      "type": "basic",
-      "from": {
-        "key_code": "caps_lock",
-        "modifiers": { "optional": ["any"] }
-      },
-      "to": [{ "key_code": "left_option" }],
-      "to_if_alone": [{ "key_code": "caps_lock" }]
-    }
-  ]
-}
-JSON
-
 if [ ! -f "$HOME/.zshrc" ]; then
   touch "$HOME/.zshrc"
 fi
@@ -120,10 +102,9 @@ cat <<'EOF'
 Done.
 
 Manual steps:
-1. Karabiner-Elements: add the Caps Lock -> Option rule (see README, step 1).
-2. Grant Accessibility to AeroSpace, Karabiner, borders, sketchybar, Raycast, Maccy, AltTab.
-3. System Settings -> Displays: disable "Displays have separate Spaces", then log out.
-4. Set Raycast to Option+Space, Maccy to Option+Ctrl+V, AltTab to Option+`.
-5. Start AeroSpace and check: Alt+Enter, Alt+1..0, Alt+Tab, Alt+Shift+`, Alt+K.
-6. Run: exec zsh
+1. Grant Accessibility to AeroSpace, borders, sketchybar, Raycast, AltTab.
+2. System Settings -> Displays: disable "Displays have separate Spaces", then log out.
+3. Set Raycast to Cmd+Space, Raycast Clipboard History to Cmd+Ctrl+V, AltTab to Option+`.
+4. Start AeroSpace and check: Alt+Enter, Alt+1..0, Alt+Tab, Alt+Shift+`, Alt+K.
+5. Run: exec zsh
 EOF

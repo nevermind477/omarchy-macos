@@ -32,6 +32,5 @@ case "$choice" in
   "Wi-Fi") exec "$DIR/hardware-menu" wifi ;;
   "Железо") exec "$DIR/hardware-menu" ;;
   "Клавиши") exec "$DIR/keybindings-menu" ;;
-  "Диктовка") exec "$DIR/toggle-dictation" ;;
   "Напоминания") exec "$DIR/reminder-menu" ;;
 esac
